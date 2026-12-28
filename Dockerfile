@@ -18,17 +18,18 @@ RUN pnpm install
 # Copy the rest of the application code
 COPY . .
 
-# Remove .env file if it exists
-RUN rm -f .env
-
-# Replace .env with .env.production
-RUN cp .env.production .env
-
 # Build the application
 RUN pnpm build
+
+# Run the compiled app; it reads .env and keeps its database next to itself
+WORKDIR /app/build
+RUN cp /app/.env.production .env && mkdir -p tmp
+
+# Listen outside the container, not just on its own localhost
+ENV HOST=0.0.0.0
 
 # Expose the port on which the server will run
 EXPOSE 3000
 
-# Start the backend server
-CMD ["pnpm", "start"]
+# APP_KEY is required: docker run -e APP_KEY=...
+CMD ["sh", "-c", "node ace.js migration:run --force && exec node bin/server.js"]

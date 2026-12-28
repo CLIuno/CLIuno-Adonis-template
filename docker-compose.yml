@@ -11,6 +11,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile 
+    environment:
+      APP_KEY: ${APP_KEY:?Set APP_KEY}
     ports:
       - '3000:3000'  
 
