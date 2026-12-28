@@ -1,6 +1,6 @@
 # CLIuno AdonisJS template
 
-AdonisJS 6 + Lucid (better-sqlite3) REST API serving the CLIuno contract: access-token
+AdonisJS 7 + Lucid (better-sqlite3) REST API serving the CLIuno contract: access-token
 auth (refresh via `refresh`-ability tokens, reset, email verification, OTP), users,
 todos, posts+comments, follows, roles — under `/api/v1`.
 
